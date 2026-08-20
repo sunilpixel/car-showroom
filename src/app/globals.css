@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #0b0b0d;
+  --color-charcoal: #141417;
+  --color-graphite: #2b2b2f;
+  --color-steel: #55555a;
+  --color-smoke: #8a8a8e;
+  --color-ash: #b4b1ab;
+  --color-bone: #e4e0d8;
+  --color-ivory: #f1eee8;
+  --color-paper: #faf8f4;
+  --color-signal: #b8412e;
+
+  --font-display: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --shell: clamp(1.25rem, 4vw, 4.5rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    min-width: 0;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  img {
+    display: block;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility shell {
+  padding-inline: var(--shell);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 108;
+}
+
+@utility eyebrow {
+  font-family: var(--font-mono);
+  font-size: clamp(0.625rem, 0.72vw, 0.72rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+@utility body-copy {
+  font-size: clamp(0.9375rem, 1.05vw, 1.0625rem);
+  line-height: 1.55;
+  letter-spacing: -0.005em;
+}
+
+[data-intro] {
+  opacity: 0;
+}
+
+.hero-intro [data-reveal-node] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-intro],
+  .hero-intro [data-reveal-node] {
+    opacity: 1;
+  }
+}
+
+@utility mask-line {
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }

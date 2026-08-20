@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# APEX
 
-## Getting Started
+A single-page editorial site for APEX, a fictional premium automotive marque.
+Built with the Next.js App Router, TypeScript, Tailwind CSS v4, GSAP + ScrollTrigger
+and Lenis.
 
-First, run the development server:
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm dev      # http://localhost:3000
+pnpm build
+pnpm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+src/
+  app/                     layout, page composition, design tokens
+  components/
+    layout/                navigation, smooth scroll, custom cursor, footer
+    hero/ philosophy/ machine/ models/ performance/ design/ statement/ contact/
+    ui/                    RevealText, ImageReveal, Reveal, MagneticButton, SectionLabel
+  data/                    navigation, models, performance figures, copy, blur placeholders
+  lib/                     gsap registration + matchMedia hook, animation utilities
+public/images/             optimised WebP photography
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Motion
 
-## Learn More
+Every scroll interaction is registered through `useGsapMedia`, which scopes a
+`gsap.matchMedia()` instance to the component and reverts it on unmount. Motion is
+gated behind `(prefers-reduced-motion: no-preference)`; with reduced motion enabled
+all content renders in its final state and no pinning or parallax runs.
 
-To learn more about Next.js, take a look at the following resources:
+Sections are pinned with CSS `position: sticky` and animated with scrubbed
+ScrollTrigger timelines, so scroll position drives the story directly.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Photography
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sourced from Pexels under the Pexels licence and re-cropped for this project.
+Manufacturer marks were removed so the imagery reads as the fictional APEX marque.
+# car-showroom
